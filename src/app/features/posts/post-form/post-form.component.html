@@ -1,0 +1,57 @@
+<div class="card">
+  <h2>Crear Post</h2>
+
+  <form [formGroup]="form" (ngSubmit)="submit()" novalidate>
+    <div class="grid">
+      <label>
+        Usuario
+        <select formControlName="userId">
+          <option *ngFor="let u of users" [value]="u.id">{{ u.name }}</option>
+        </select>
+        <small *ngIf="form.controls.userId.touched && form.controls.userId.invalid">Requerido</small>
+      </label>
+
+      <label>
+        Título
+        <input type="text" formControlName="title" placeholder="Ej. Mi primer post" />
+        <small *ngIf="form.controls.title.touched && form.controls.title.invalid">
+          Mínimo 3 caracteres
+        </small>
+      </label>
+
+      <label class="full">
+        Contenido
+        <textarea rows="4" formControlName="body" placeholder="Escribe tu contenido..."></textarea>
+        <small *ngIf="form.controls.body.touched && form.controls.body.invalid">
+          Mínimo 10 caracteres
+        </small>
+      </label>
+    </div>
+
+    <button type="submit" [disabled]="submitting || form.invalid">
+      {{ submitting ? 'Enviando...' : 'Enviar' }}
+    </button>
+
+    <p class="ok" *ngIf="message">{{ message }}</p>
+    <p class="error" *ngIf="error">{{ error }}</p>
+  </form>
+</div>
+
+<div class="card" *ngIf="created.length">
+  <h3>Posts creados en esta sesión</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>ID</th><th>UserID</th><th>Título</th><th>Contenido</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let p of created">
+        <td>{{ p.id }}</td>
+        <td>{{ p.userId }}</td>
+        <td>{{ p.title }}</td>
+        <td>{{ p.body }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

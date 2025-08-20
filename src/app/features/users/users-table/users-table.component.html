@@ -1,0 +1,29 @@
+<div class="card">
+  <h2>Usuarios (JSONPlaceholder)</h2>
+
+  <div *ngIf="loading">Cargando...</div>
+  <div *ngIf="error" class="error">{{ error }}</div>
+
+  <table *ngIf="!loading && !error">
+    <thead>
+      <tr>
+        <th>Nombre</th>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Compañía</th>
+        <th>Ciudad</th>
+        <th>Website</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let u of users">
+        <td>{{ u.name }}</td>
+        <td>{{ u.username }}</td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.company.name }}</td>
+        <td>{{ u.address.city }}</td>
+        <td><a [href]="'http://' + u.website" target="_blank" rel="noopener">{{ u.website }}</a></td>
+      </tr>
+    </tbody>
+  </table>
+</div>
